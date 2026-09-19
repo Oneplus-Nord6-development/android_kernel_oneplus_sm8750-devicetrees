@@ -225,7 +225,7 @@
 	oplus,panel_backlight_check_disable;
 
 	/* ofp config */
-	oplus,ofp-fp-type = <0xA10>;
+	oplus,ofp-fp-type = <0x210>;
 
 	/* aod brightness config*/
 	oplus,video-mode-aod-brightness-change-enable;
