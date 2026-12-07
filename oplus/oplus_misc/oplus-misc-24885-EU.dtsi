@@ -60,6 +60,7 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&aw_irq_gpio_default>;
 		mode = /bits/ 8 <5>;
+		ram_loop_index = /bits/ 8 <9>;
 
 		/* AW8693XS, motor values of the oplus driver for device id 809 */
 		f0_pre = <1700>;
