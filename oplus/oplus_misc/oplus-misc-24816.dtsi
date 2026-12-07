@@ -51,37 +51,31 @@
 &qupv3_se10_i2c {
 	qcom,clk-freq-out = <1000000>;
 	status = "ok";
-	aw_haptic@5A {
+	haptic_hv@5A {
 		status = "ok";
-		compatible = "oplus,aw_haptic";
+		compatible = "awinic,haptic_hv";
 		reg = <0x5A>;
 		reset-gpio = <&tlmm 58 0>;
 		irq-gpio = <&tlmm 29 0>;
-		bus_id-lk = <5>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&aw_irq_gpio_default>;
+		mode = /bits/ 8 <5>;
 
-		qcom,device_id = <809>; /* 809 */
-
-		oplus,livetap_support;
-		oplus,drv2_time = /bits/ 8 <0x30>;
-		oplus,auto_break_mode_support;
-
-		aw8693xs_boost_voltage = <0x11>;
-		aw8693xs_vmax = /bits/ 8 < 0x11 0x11 0x11 0x11 0x11 0x11 0x11 0x11 0x11 0x11 0x11 0x11
-					0x11 0x11 0x11 0x11 0x11 0x11 0x11 0x11 0x11 0x11 0x11 0x11 0x11 >;
-		aw8693xs_gain = /bits/ 8 < 0x00 0x0b 0x10 0x15 0x1b 0x20 0x25 0x2b 0x31 0x36 0x3c 0x41
-					0x47 0x50 0x5a 0x60 0x64 0x67 0x6b 0x6e 0x72 0x75 0x79 0x7c 0x7e >;
-
-		aw8693xs_cont_brk_gain = /bits/ 8 < 0x08 >;
-		aw8693xs_cont_brk_time = /bits/ 8 < 0x08 >;
-		aw8693xs_d2s_gain = /bits/ 8 < 0x07 >;
-		aw8693xs_bemf_d2s_gain = /bits/ 8 < 0x04 >;
+		/* AW8693XS, motor values of the oplus driver for device id 809 */
+		f0_pre = <1700>;
+		aw8693xs_gain_bypass = /bits/ 8 <0x01>;
+		aw8693xs_f0_cali_percent = /bits/ 8 <10>;
+		aw8693xs_cont_drv1_lvl = /bits/ 8 <0x7F>;
+		aw8693xs_cont_lra_vrms = <900>;
+		aw8693xs_cont_drv1_time = /bits/ 8 <0x04>;
+		aw8693xs_cont_drv2_time = /bits/ 8 <0x14>;
+		aw8693xs_cont_brk_time = /bits/ 8 <0x08>;
+		aw8693xs_cont_track_margin = /bits/ 8 <0x0F>;
+		aw8693xs_cont_brk_gain = /bits/ 8 <0x08>;
+		aw8693xs_d2s_gain = /bits/ 8 <0x07>;
+		aw8693xs_bemf_d2s_gain = /bits/ 8 <0x04>;
+		aw8693xs_bst_vol_default = <9000>;
 		aw8693xs_is_enabled_vbat_pro;
-		oplus,vbat_low_soc = <5>;
-		oplus,vbat_low_soc_cold = <20>;
-		oplus,vbat_low_temp = <(-50)>; /*-5C*/
-		oplus,vbat_low_vmax_level = <1800>;
 	};
 };
 
